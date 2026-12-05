@@ -80,7 +80,7 @@
         "test:config:stan": "phpstan analyse --memory-limit=2G --configuration=tests/phpstan.neon tests/.php-cs-fixer.php rules/.php-cs-fixer.php tests/rector.php rules/rector.php",
         "test:config:cs-fix": "php-cs-fixer fix --dry-run --diff --config=tests/.php-cs-fixer.php tests/.php-cs-fixer.php rules/.php-cs-fixer.php tests/rector.php rules/rector.php",
         "test:rector:pass": "rector process --dry-run --config=tests/rector.php tests/rector/pass",
-        "test:rector:fail": "! rector process --dry-run --config=tests/rector.php tests/rector/fail 2>&1",
+        "test:rector:fail": "for file in tests/rector/fail/*.php; do if rector process --dry-run --config=tests/rector.php \"$file\" > /dev/null 2>&1; then echo \"Rector did not flag $file\"; exit 1; fi; done",
         "test:rector": [
             "@test:rector:pass",
             "@test:rector:fail"

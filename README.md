@@ -154,6 +154,8 @@ Create a `phpcs.xml` file in the root of the project with the following contents
 
 ### Rector
 
+The shared config runs the PHP version sets and the `deadCode`, `codeQuality`, `typeDeclarations`, `privatization` and `earlyReturn` sets, and imports class names instead of writing them fully qualified. It skips arrow function return types (long unions of fully qualified classes), the removal of an `@var` on a return that PHPStan needs, and the sorting of named arguments. The `codingStyle` set stays off: PHPCS and PHP-CS-Fixer own the style. A project that upgrades should expect a one-time batch of small changes from `make rector`.
+
 Create a `rector.php` file in the root of the project with the following contents:
 
 ```php
