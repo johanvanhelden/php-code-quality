@@ -92,6 +92,6 @@ class NoImplicitOperatorInQueryMethodRule implements Rule
     private function shouldIgnoreCaller(Node $node, Scope $scope): bool
     {
         $callerType = $scope->getType($node->var);
-        return array_any($callerType->getReferencedClasses(), fn($referencedClass) => in_array($referencedClass, self::IGNORED_CALLER_CLASSES, true));
+        return array_any($callerType->getReferencedClasses(), fn(string $referencedClass) => in_array($referencedClass, self::IGNORED_CALLER_CLASSES, true));
     }
 }

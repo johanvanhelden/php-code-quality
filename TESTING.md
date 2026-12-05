@@ -52,6 +52,10 @@ Scripts: `test:stan:disallowed:pass`, `:fail`, `:environment:pass`, `:environmen
 - `tests/php-cs-fixer/pass/FixerCompliant.php` - All rules satisfied
 - `tests/php-cs-fixer/fail/FixerViolations.php` - Array syntax, spacing, alignment issues
 
+### Rector
+- `tests/rector/pass/RectorCompliant.php` - No changes expected
+- `tests/rector/fail/*.php` - One file per rule group: missing strict types, a useless variable (`deadCode`), an `else` after `return` (`earlyReturn`), a protected method in a final class (`privatization`), a closure without return type (`typeDeclarations`) and a fully qualified class name (name importing). `test:rector:fail` checks every file on its own, so each one must be flagged.
+
 ## Adding Tests
 
 1. Add a PHP file to the appropriate `pass` or `fail` directory (for disallowed calls: `tests/disallowed/app/...` and update the expected counts in the `composer.json` script)
